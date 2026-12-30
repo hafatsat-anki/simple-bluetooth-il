@@ -9,7 +9,7 @@ fi
 mkdir -p build/{classes,gen,dex}
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link -I "$JAR" --manifest AndroidManifest.xml --java build/gen -o build/base.apk build/res.zip
-javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$JAR" -d build/classes src/*.java build/gen/il/simplebt/R.java
+javac -encoding UTF-8 --release 8 -classpath "$JAR" -d build/classes src/*.java build/gen/il/simplebt/R.java
 jar cf build/code.jar -C build/classes .
 "$BT/d8" --lib "$JAR" --min-api 28 --output build/dex build/code.jar
 zip -j -q build/base.apk build/dex/classes*.dex
